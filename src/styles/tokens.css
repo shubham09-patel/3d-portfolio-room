@@ -1,0 +1,127 @@
+/* ============================================================================
+ * DESIGN TOKENS & GLOBAL BASE STYLES
+ * - Light Glassy macOS theme is the default (:root).
+ * - Dark Glass theme activates when JS sets `document.documentElement.dataset.theme = 'dark'`.
+ * - Includes accessibility utilities (.visually-hidden, .skip-link, :focus-visible).
+ * ============================================================================ */
+
+:root {
+  color-scheme: light;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-card: rgba(255, 255, 255, 0.68);
+  --glass-btn: rgba(255, 255, 255, 0.78);
+  --glass-btn-hover: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-outer-stroke: rgba(15, 23, 42, 0.08);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent-blue: #007aff;
+  --accent-blue-dark: #005ecb;
+  --accent-gold: #d97706;
+  --focus-ring: #007aff;
+  --radius-mac: 16px;
+  --glass-blur: blur(24px) saturate(185%);
+  --shadow-mac: 0 12px 32px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --page-bg: #dbeafe;
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --pill-bg: rgba(15, 23, 42, 0.06);
+  --pill-border: rgba(15, 23, 42, 0.12);
+}
+
+/* Synced Dark Glass palette (toggled by the Light/Dark Glass button or Room Lamp) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --glass-bg: rgba(20, 28, 48, 0.72);
+  --glass-bg-strong: rgba(15, 23, 42, 0.84);
+  --glass-card: rgba(30, 41, 59, 0.72);
+  --glass-btn: rgba(30, 41, 59, 0.78);
+  --glass-btn-hover: rgba(51, 65, 85, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-outer-stroke: rgba(148, 163, 184, 0.22);
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --accent-blue: #38bdf8;
+  --accent-blue-dark: #0284c7;
+  --accent-gold: #fbbf24;
+  --focus-ring: #fde047;
+  --shadow-mac: 0 14px 36px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --page-bg: #0f172a;
+  --input-bg: rgba(2, 6, 23, 0.85);
+  --pill-bg: rgba(255, 255, 255, 0.09);
+  --pill-border: rgba(255, 255, 255, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  color: var(--text-main);
+  background: var(--page-bg);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Screen-reader-only utility that reveals itself if keyboard-focused (used by Skip Link) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 999;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent-blue);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* High-contrast keyboard focus indicator across interactive controls */
+:where(a:any-link, button, input, textarea):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Full-screen 3D Canvas Container */
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#bedroom-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}

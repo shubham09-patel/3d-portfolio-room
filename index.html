@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shubham Patel | 3D Roblox-Style Portfolio Bedroom</title>
+  </head>
+  <body>
+    <a href="#room-viewport" class="skip-link visually-hidden">Skip to 3D bedroom</a>
+
+    <div class="app-shell">
+      <!-- Top Bar: Compact Shubham Patel Logo + 3 Main Locker Buttons (Skills | About Me | Projects) -->
+      <header class="hud-header">
+        <div class="brand-badge brand-badge--compact">
+          <span class="brand-stud" aria-hidden="true"></span>
+          <div class="brand-compact-text">
+            <h1>Shubham Patel</h1>
+            <p class="brand-subtitle" id="visitor-greeting">SWE • Full-Stack • DevOps</p>
+          </div>
+        </div>
+
+        <nav class="top-locker-nav" aria-label="Open portfolio lockers">
+          <button type="button" class="hud-btn locker-nav-btn" data-locker="skills" aria-pressed="false">
+            <span class="btn-icon" aria-hidden="true">💎</span>
+            Skills
+          </button>
+          <button type="button" class="hud-btn locker-nav-btn" data-locker="about" aria-pressed="false">
+            <span class="btn-icon" aria-hidden="true">👤</span>
+            About Me
+          </button>
+          <button type="button" class="hud-btn locker-nav-btn" data-locker="projects" aria-pressed="false">
+            <span class="btn-icon" aria-hidden="true">🚀</span>
+            Projects
+          </button>
+        </nav>
+
+        <div class="utility-actions top-utility-glass">
+          <button type="button" id="btn-cupboard-toggle" class="hud-btn hud-btn--accent" aria-pressed="false">
+            Cupboard: Closed
+          </button>
+          <button type="button" id="btn-night-toggle" class="hud-btn" aria-pressed="false">
+            ☀️ Light Glass
+          </button>
+        </div>
+      </header>
+
+      <main id="room-viewport" class="viewport" tabindex="-1">
+        <canvas id="bedroom-canvas" aria-label="Interactive 3D Roblox-style portfolio bedroom for Shubham Patel"></canvas>
+
+        <!-- Collapsible Room Explorer Quest Tracker -->
+        <aside class="quest-panel" id="quest-panel" aria-label="Room explorer quests">
+          <div class="quest-header">
+            <div class="quest-title-wrap">
+              <span class="quest-badge" aria-hidden="true">★</span>
+              <div>
+                <h2 class="quest-heading">Room Quests</h2>
+                <p class="quest-progress-text" id="quest-progress-text">0 / 4 Completed</p>
+              </div>
+            </div>
+            <button type="button" id="btn-quest-collapse" class="quest-toggle" aria-expanded="true" aria-controls="quest-body" aria-label="Collapse room quests">
+              ▾
+            </button>
+          </div>
+          <div class="quest-bar-track" aria-hidden="true">
+            <div class="quest-bar-fill" id="quest-bar-fill" style="width: 0%"></div>
+          </div>
+          <div id="quest-body" class="quest-body">
+            <ul class="quest-list">
+              <li>
+                <button type="button" class="quest-item" data-quest="cupboard">
+                  <span class="quest-check" aria-hidden="true">○</span>
+                  <span>Open a Cupboard Locker</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="quest-item" data-quest="project">
+                  <span class="quest-check" aria-hidden="true">○</span>
+                  <span>Click a Project Icon Inside</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="quest-item" data-quest="walk">
+                  <span class="quest-check" aria-hidden="true">○</span>
+                  <span>Walk Avatar on the Floor</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="quest-item" data-quest="about">
+                  <span class="quest-check" aria-hidden="true">○</span>
+                  <span>Inspect About Me / Resume</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Quick Avatar Emotes Bar -->
+        <aside class="quick-emotes" aria-label="Avatar quick emotes">
+          <button type="button" id="btn-quick-wave" class="emote-pill" title="Wave">👋 Wave</button>
+          <button type="button" id="btn-quick-jump" class="emote-pill" title="Jump">⬆️ Jump</button>
+          <button type="button" id="btn-quick-dance" class="emote-pill emote-pill--gold" title="Dance">🕺 Dance</button>
+        </aside>
+
+        <!-- 3D-Tracked Roblox Speech Bubble above Avatar Head -->
+        <div id="avatar-speech" class="avatar-speech" hidden aria-hidden="true">
+          <span id="avatar-speech-text"></span>
+        </div>
+
+        <!-- Hover tooltip pill -->
+        <div id="hover-pill" class="hover-pill" hidden aria-hidden="true">
+          <strong id="hover-label"></strong>
+          <span id="hover-hint"></span>
+        </div>
+
+        <!-- Roblox-style Proximity Prompt -->
+        <button type="button" id="proximity-prompt" class="proximity-prompt" hidden>
+          <kbd class="prompt-key">E</kbd>
+          <span id="proximity-text">Interact</span>
+        </button>
+
+        <!-- Contextual Locker Item Pills (visible when a 3D Locker is focused) -->
+        <div id="locker-quick-bar" class="locker-quick-bar" hidden role="group" aria-label="Open locker items"></div>
+
+        <!-- Walk Mode Helper + On-Screen D-Pad & Emotes -->
+        <aside id="walk-controls" class="walk-controls" hidden aria-label="Avatar movement controls">
+          <p class="walk-hint"><kbd>WASD</kbd>/Arrows or click floor to walk • <kbd>Space</kbd> Jump</p>
+          <div class="dpad-grid" role="group" aria-label="Directional movement pad">
+            <span aria-hidden="true"></span>
+            <button type="button" class="dpad-btn" data-move="0,-1" aria-label="Walk forward">▲</button>
+            <span aria-hidden="true"></span>
+            <button type="button" class="dpad-btn" data-move="-1,0" aria-label="Walk left">◀</button>
+            <button type="button" class="dpad-btn" data-move="0,1" aria-label="Walk backward">▼</button>
+            <button type="button" class="dpad-btn" data-move="1,0" aria-label="Walk right">▶</button>
+          </div>
+          <div class="emote-row">
+            <button type="button" id="btn-jump" class="hud-btn">Jump</button>
+            <button type="button" id="btn-dance" class="hud-btn hud-btn--accent">Dance</button>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Bottom macOS Dock: Room Modes, Cupboard Open/Close, Theme & Motion -->
+      <footer class="hud-dock">
+        <div class="bottom-control-dock">
+          <nav class="mode-nav" aria-label="Room camera and interaction modes">
+            <button type="button" class="hud-btn is-active" data-mode="overview" aria-pressed="true">
+              <span class="btn-icon" aria-hidden="true">🏠</span>
+              Room View
+            </button>
+            <button type="button" class="hud-btn hud-btn--cta" data-mode="cupboard" aria-pressed="false">
+              <span class="btn-icon" aria-hidden="true">🚪</span>
+              Open Cupboard
+            </button>
+            <button type="button" class="hud-btn" data-mode="walk" aria-pressed="false">
+              <span class="btn-icon" aria-hidden="true">🚶</span>
+              Walk Avatar
+            </button>
+            <button type="button" class="hud-btn" data-mode="desk" aria-pressed="false">
+              <span class="btn-icon" aria-hidden="true">💻</span>
+              Dev Desk
+            </button>
+          </nav>
+
+          <span class="dock-divider" aria-hidden="true"></span>
+
+          <div class="utility-actions">
+            <button type="button" id="btn-motion-toggle" class="hud-btn">
+              Pause Motion
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog id="file-dialog" class="blox-dialog" closedby="any" aria-labelledby="dialog-title">
+      <div class="dialog-chrome">
+        <div class="dialog-header">
+          <div class="dialog-title-cluster">
+            <div class="mac-traffic-lights" aria-hidden="true">
+              <span class="tl-dot tl-red"></span>
+              <span class="tl-dot tl-yellow"></span>
+              <span class="tl-dot tl-green"></span>
+            </div>
+            <div>
+              <span id="dialog-file-tag" class="file-tag">FILE</span>
+              <h1 id="dialog-title">File Viewer</h1>
+            </div>
+          </div>
+          <div class="dialog-header-actions">
+            <button type="button" id="dialog-prev-btn" class="nav-step-btn" aria-label="Previous file">‹ Prev</button>
+            <button type="button" id="dialog-next-btn" class="nav-step-btn" aria-label="Next file">Next ›</button>
+            <button type="button" id="dialog-close-btn" class="close-btn" aria-label="Close file viewer">
+              ✕
+            </button>
+          </div>
+        </div>
+        <div id="dialog-body" class="dialog-body"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
