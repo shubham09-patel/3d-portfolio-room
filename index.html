@@ -32,6 +32,15 @@
             <span class="btn-icon" aria-hidden="true">🚀</span>
             Projects
           </button>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <button type="button" id="btn-nav-resume" class="hud-btn locker-nav-btn nav-resume-btn">
+            <span class="btn-icon" aria-hidden="true">📄</span>
+            Resume
+          </button>
+          <button type="button" id="btn-nav-contact" class="hud-btn locker-nav-btn">
+            <span class="btn-icon" aria-hidden="true">✉️</span>
+            Contact
+          </button>
         </nav>
 
         <div class="utility-actions top-utility-glass">
@@ -57,14 +66,14 @@
                 <p class="quest-progress-text" id="quest-progress-text">0 / 4 Completed</p>
               </div>
             </div>
-            <button type="button" id="btn-quest-collapse" class="quest-toggle" aria-expanded="true" aria-controls="quest-body" aria-label="Collapse room quests">
-              ▾
+            <button type="button" id="btn-quest-collapse" class="quest-toggle" aria-expanded="false" aria-controls="quest-body" aria-label="Expand room quests">
+              ▸
             </button>
           </div>
           <div class="quest-bar-track" aria-hidden="true">
             <div class="quest-bar-fill" id="quest-bar-fill" style="width: 0%"></div>
           </div>
-          <div id="quest-body" class="quest-body">
+          <div id="quest-body" class="quest-body" hidden>
             <ul class="quest-list">
               <li>
                 <button type="button" class="quest-item" data-quest="cupboard">

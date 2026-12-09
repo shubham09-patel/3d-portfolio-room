@@ -53,7 +53,7 @@ export function buildProjectHtml(proj) {
     tag: `PROJECTS LOCKER / ${proj.section.toUpperCase()} / ${proj.fileName}`,
     title: proj.title,
     html: `
-      <div class="action-row" style="margin-top: 0; margin-bottom: 14px;">
+      <div class="action-row" style="margin-top: 0; margin-bottom: 10px;">
         ${PROJECTS.map(
           (p) => `
             <button type="button" class="preset-btn" data-proj-switch="${escapeHtml(p.id)}" aria-pressed="${p.id === proj.id}">
@@ -62,6 +62,10 @@ export function buildProjectHtml(proj) {
             </button>
           `
         ).join('')}
+      </div>
+      <div class="action-row project-cta-row">
+        <a class="btn-primary" href="${escapeHtml(proj.demoUrl || 'https://example.com/demo')}" target="_blank" rel="noopener noreferrer">${(proj.demoUrl || '').includes('linkedin.com') ? '🎬 Live Video Demo' : '🚀 Live Demo'}</a>
+        <a class="btn-secondary" href="${escapeHtml(proj.repoUrl || 'https://github.com/shubham09-patel')}" target="_blank" rel="noopener noreferrer">💻 GitHub Repo</a>
       </div>
       <div class="meta-row">
         <span class="pill-badge pill-badge--accent">${escapeHtml(proj.category)}</span>
@@ -83,10 +87,6 @@ export function buildProjectHtml(proj) {
           </div>
           <p class="brand-subtitle" style="margin-top: 12px;">Stored in Projects Locker • ${escapeHtml(proj.section)}</p>
         </section>
-      </div>
-      <div class="action-row">
-        <a class="btn-primary" href="${escapeHtml(proj.demoUrl || 'https://example.com/demo')}" target="_blank" rel="noopener noreferrer">${(proj.demoUrl || '').includes('linkedin.com') ? '🎬 Live Video Demo' : '🚀 Live Demo Link'}</a>
-        <a class="btn-secondary" href="${escapeHtml(proj.repoUrl || 'https://github.com/shubham09-patel')}" target="_blank" rel="noopener noreferrer">💻 GitHub Repository</a>
       </div>
     `
   };

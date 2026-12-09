@@ -25,6 +25,8 @@ export function createHudController({ getScene, dialogManager }) {
   const cupboardToggleBtn = document.getElementById('btn-cupboard-toggle');
   const nightToggleBtn = document.getElementById('btn-night-toggle');
   const motionToggleBtn = document.getElementById('btn-motion-toggle');
+  const navResumeBtn = document.getElementById('btn-nav-resume');
+  const navContactBtn = document.getElementById('btn-nav-contact');
   const modeButtons = document.querySelectorAll('[data-mode]');
   const lockerNavButtons = document.querySelectorAll('[data-locker]');
 
@@ -168,12 +170,22 @@ export function createHudController({ getScene, dialogManager }) {
   }
 
   function bindEvents() {
-    // Top 3 Locker Buttons (Skills | About Me | Projects)
+    // Top 3 Locker Buttons (Skills | About Me | Projects) + 1-Click Resume & Contact
     lockerNavButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         getScene()?.focusLocker(btn.dataset.locker);
         announce(`Opened ${btn.textContent.trim()} locker in 3D cupboard`);
       });
+    });
+
+    navResumeBtn?.addEventListener('click', () => {
+      dialogManager.open({ kind: 'resume' });
+      announce('Opened Shubham Patel Resume PDF viewer');
+    });
+
+    navContactBtn?.addEventListener('click', () => {
+      dialogManager.open({ kind: 'contact' });
+      announce('Opened Contact and social links');
     });
 
     // Bottom Mode Buttons (Room View | Open Cupboard | Walk Avatar | Dev Desk)
@@ -211,6 +223,7 @@ export function createHudController({ getScene, dialogManager }) {
       if (!questBody) return;
       const expanded = questCollapseBtn.getAttribute('aria-expanded') === 'true';
       questCollapseBtn.setAttribute('aria-expanded', String(!expanded));
+      questCollapseBtn.setAttribute('aria-label', expanded ? 'Expand room quests' : 'Collapse room quests');
       questCollapseBtn.textContent = expanded ? '▸' : '▾';
       questBody.hidden = expanded;
     });

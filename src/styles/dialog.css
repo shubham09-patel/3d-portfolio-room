@@ -293,6 +293,11 @@ dialog::backdrop {
   margin-top: 14px;
 }
 
+.project-cta-row {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
 .btn-primary,
 .btn-secondary {
   display: inline-flex;

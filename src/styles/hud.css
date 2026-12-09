@@ -88,10 +88,26 @@
 }
 
 .locker-nav-btn {
-  min-block-size: 36px;
-  padding: 7px 16px;
-  font-size: 0.85rem;
+  min-block-size: 34px;
+  padding: 6px 13px;
+  font-size: 0.83rem;
   font-weight: 700;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--pill-border);
+  margin: 0 1px;
+}
+
+.nav-resume-btn {
+  border-color: rgba(59, 130, 246, 0.42);
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.nav-resume-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
 }
 
 /* --- Bottom macOS Control Dock --- */
@@ -200,11 +216,11 @@
 /* --- Collapsible Room Quests Panel --- */
 .quest-panel {
   position: fixed;
-  top: 76px;
+  top: 74px;
   left: 12px;
   z-index: 17;
-  width: 244px;
-  padding: 12px 14px;
+  width: 214px;
+  padding: 9px 12px;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -266,8 +282,8 @@
 }
 
 .quest-bar-track {
-  height: 6px;
-  margin-top: 9px;
+  height: 5px;
+  margin-top: 7px;
   border-radius: 999px;
   background: var(--pill-bg);
   overflow: hidden;
@@ -334,33 +350,33 @@
   color: #10b981;
 }
 
-/* --- Quick Emote Bar (Wave / Jump / Dance) --- */
+/* --- Compact Quick Emote Bar (Wave / Jump / Dance) --- */
 .quick-emotes {
   position: fixed;
-  bottom: 72px;
-  left: 14px;
+  bottom: 70px;
+  left: 12px;
   z-index: 18;
   display: flex;
-  gap: 6px;
-  padding: 6px;
+  gap: 4px;
+  padding: 4px;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
   outline: 1px solid var(--glass-outer-stroke);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: var(--shadow-mac);
 }
 
 .emote-pill {
-  min-block-size: 32px;
-  padding: 5px 10px;
-  border-radius: 9px;
+  min-block-size: 27px;
+  padding: 3px 8px;
+  border-radius: 8px;
   border: 1px solid var(--pill-border);
   background: var(--glass-btn);
   color: var(--text-main);
   font-family: inherit;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
 }
