@@ -132,9 +132,26 @@ export function createBedroomScene({
       baseScale: group.scale.clone(),
       hovered: false
     };
+    const emissiveTargets = [];
+    const seenMats = new Set();
     group.traverse((child) => {
-      if (child.isMesh) child.userData.interactable = entry;
+      if (child.isMesh) {
+        child.userData.interactable = entry;
+        const mat = child.material;
+        if (
+          mat &&
+          !seenMats.has(mat) &&
+          !mat.transparent &&
+          mat.emissive &&
+          mat.emissive.getHex() !== 0 &&
+          entry.kind !== 'locker-door'
+        ) {
+          seenMats.add(mat);
+          emissiveTargets.push({ mat, baseEmissive: mat.emissiveIntensity || 0 });
+        }
+      }
     });
+    entry.emissiveTargets = emissiveTargets;
     interactables.push(entry);
     return entry;
   }
@@ -627,12 +644,23 @@ export function createBedroomScene({
 
     const hits = raycaster.intersectObjects(scene.children, true);
     let hitEntry = null;
+    let fallbackDoor = null;
     let floorPoint = null;
 
     for (const hit of hits) {
       const entry = hit.object.userData?.interactable;
       if (entry) {
+        // Items inside a closed locker cannot be clicked until that locker opens
         if (entry.locker && !state.lockers[entry.locker]) continue;
+
+        // An already-open locker door must never block clicks on project/skill/about icons inside
+        if (entry.kind === 'locker-door') {
+          const doorKey = entry.payload?.key;
+          if (doorKey && state.lockers[doorKey]) continue;
+          if (!fallbackDoor) fallbackDoor = entry;
+          continue;
+        }
+
         hitEntry = entry;
         break;
       }
@@ -640,7 +668,7 @@ export function createBedroomScene({
         floorPoint = hit.point.clone();
       }
     }
-    return { hitEntry, floorPoint };
+    return { hitEntry: hitEntry || fallbackDoor, floorPoint };
   }
 
   function updateHover(clientX, clientY) {
@@ -672,17 +700,21 @@ export function createBedroomScene({
   }
 
   function onPointerDown(e) {
+    if (e.button !== 0) return;
     pointerDownPos = { x: e.clientX, y: e.clientY };
     if (state.mode !== 'walk') cameraTransition = null;
   }
 
   function onPointerUp(e) {
+    if (e.button !== 0) return;
     const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-    if (dist < 16) {
+    if (dist < 18) {
       const { hitEntry, floorPoint } = raycastScene(e.clientX, e.clientY);
       if (hitEntry) {
+        e.stopPropagation();
         triggerInteractable(hitEntry);
       } else if (floorPoint && state.mode !== 'cupboard') {
+        e.stopPropagation();
         walkAvatarTo(floorPoint.x, floorPoint.z);
         say('Walking over there!');
       }
@@ -833,7 +865,7 @@ export function createBedroomScene({
     const targetCupLight = anyLockerOpen ? (state.nightMode ? 3.2 : 2.3) : 0;
     cupboardLight.intensity = THREE.MathUtils.lerp(cupboardLight.intensity, targetCupLight, doorLerp);
 
-    // 2. Interactable hover pop-out & scale
+    // 2. Interactable hover pop-out, scale & emissive highlight
     for (const entry of interactables) {
       const popZ = entry.hovered ? entry.baseZ + entry.hoverPopZ : entry.baseZ;
       const targetScale = entry.hovered ? entry.hoverScale : 1;
@@ -847,6 +879,12 @@ export function createBedroomScene({
         ),
         factor
       );
+      if (entry.emissiveTargets) {
+        for (const t of entry.emissiveTargets) {
+          const targetEmissive = entry.hovered ? Math.max(t.baseEmissive + 0.36, 0.42) : t.baseEmissive;
+          t.mat.emissiveIntensity = THREE.MathUtils.lerp(t.mat.emissiveIntensity, targetEmissive, factor);
+        }
+      }
     }
 
     // 3. Spin Skill Cubes, Coffee Steam, Target Ring, Clouds & Night RGB

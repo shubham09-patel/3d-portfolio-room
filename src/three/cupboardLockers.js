@@ -43,7 +43,8 @@ export function buildCupboardLockers({ scene, registerInteractable }) {
   const hitboxMat = new THREE.MeshBasicMaterial({
     transparent: true,
     opacity: 0,
-    depthWrite: false
+    depthWrite: false,
+    side: THREE.DoubleSide
   });
 
   // Outer Frame & 2 Vertical Locker Dividers
@@ -378,19 +379,22 @@ export function buildCupboardLockers({ scene, registerInteractable }) {
     folderGroup.position.set(slot.x, slot.y, 0.1);
     cupboardGroup.add(folderGroup);
 
-    const body = new THREE.Mesh(
-      new THREE.BoxGeometry(slot.w, slot.h, 0.58),
-      new THREE.MeshStandardMaterial({
-        map: createStudTexture(proj.color, { repeatX: 2, repeatY: 2, studContrast: 0.12 }),
-        roughness: 0.34
-      })
-    );
+    const bodyMat = new THREE.MeshStandardMaterial({
+      map: createStudTexture(proj.color, { repeatX: 2, repeatY: 2, studContrast: 0.12 }),
+      emissive: proj.color,
+      emissiveIntensity: 0.08,
+      roughness: 0.34
+    });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(slot.w, slot.h, 0.58), bodyMat);
     body.castShadow = true;
 
-    const tab = new THREE.Mesh(
-      new THREE.BoxGeometry(slot.w * 0.44, 0.08, 0.3),
-      new THREE.MeshStandardMaterial({ color: proj.accent, roughness: 0.3 })
-    );
+    const tabMat = new THREE.MeshStandardMaterial({
+      color: proj.accent,
+      emissive: proj.accent,
+      emissiveIntensity: 0.06,
+      roughness: 0.3
+    });
+    const tab = new THREE.Mesh(new THREE.BoxGeometry(slot.w * 0.44, 0.08, 0.3), tabMat);
     tab.position.set(-slot.w * 0.22, slot.h / 2 + 0.04, -0.05);
 
     const spine = new THREE.Mesh(
@@ -408,8 +412,8 @@ export function buildCupboardLockers({ scene, registerInteractable }) {
     );
     spine.position.set(0, 0, 0.295);
 
-    const projHitbox = new THREE.Mesh(new THREE.BoxGeometry(slot.w + 0.08, 0.84, 0.68), hitboxMat);
-    projHitbox.position.set(0, 0.04, 0.08);
+    const projHitbox = new THREE.Mesh(new THREE.BoxGeometry(slot.w + 0.08, 0.84, 0.72), hitboxMat);
+    projHitbox.position.set(0, 0.04, 0.14);
     folderGroup.add(body, tab, spine, projHitbox);
 
     registerInteractable({
